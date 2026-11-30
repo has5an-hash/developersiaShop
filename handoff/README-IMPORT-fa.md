@@ -38,6 +38,15 @@ https://github.com/has5an-hash/developersiaShop
 - `tools/` — restore و تست‌ها
 - `BUILD.json`, `SHA256SUMS.txt`
 
+## وضعیت Pull Request و ابزار انتقال
+
+Pull Request شمارهٔ 1 با موفقیت در شاخهٔ `main` ادغام شده است. این ادغام فقط مستندات و دیتابیس را وارد کرد؛ به‌معنای انتقال روت کامل WordPress نیست.
+
+اسکریپت آمادهٔ انتقال کامل در مخزن:
+`tools/import-full-root-windows.ps1`
+
+اسکریپت آرشیو را با SHA-256 مورد انتظار تطبیق می‌دهد، 14,123 ورودی checksum را بررسی می‌کند، فایل‌های محرمانهٔ رایج و فایل‌های بزرگ‌تر از 100MB را رد می‌کند، سپس محتویات را در شاخهٔ جداگانه commit و push می‌کند. Git for Windows و دسترسی Push در حساب محلی لازم است.
+
 ## تکمیل انتقال از Windows با Git
 
 1. ZIP را در پوشه‌ای موقت استخراج کن.
