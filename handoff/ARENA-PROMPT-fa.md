@@ -242,3 +242,24 @@ https://github.com/has5an-hash/developersiaShop
 8. در هر milestone گزارش درصد واقعی، شواهد و لینک خروجی بده.
 
 **اولویت مطلق: محصول اجراشده و آزموده‌شده. گزارش یا ادعای موفقیت بدون اجرای واقعی، مردود است.**
+
+
+## ۹) ممیزی یکپارچگی بسته و رفع تعارض فراداده‌ها
+
+پیش از restore، خود archive را با checksum و فهرست محتویات بررسی کن. فایل مرجع اولیه:
+- نام: `DevelopersiaShop-One-0.19.10-Full-Transfer.zip`
+- اندازهٔ بایت مورد انتظار: `91457067`
+- SHA-256 مورد انتظار: `3b01b67409f2a86007db281444bef2d4a78b68ea35e30c64cb4bf068bcc8d87e`
+- آزمون ساختار ZIP در بستهٔ مرجع موفق بوده است.
+- فهرست بسته: 14,124 فایل و 2,206 directory entry.
+- اجزای مورد انتظار و موجود در بسته: `wordpress/wp-settings.php`, `database/developersiashop-one.sql`, `theme/DevelopersiaShop-Theme-0.19.10.zip`, `source/DevelopersiaShop-0.19.10.bundle`, `status/TASKS.csv`, `status/STATUS.json`, `status/evidence/`, `tools/restore-one.sh`, `tools/workbench/`, `BUILD.json`, `SHA256SUMS.txt`.
+- `wp-config.php` عمداً در بسته نیست و باید محلی ساخته شود.
+- فایل پرامپت Arena عمداً داخل ZIP نیست؛ این فایل مستقل، دستورالعمل اجرایی است.
+
+**تعارض‌های فراداده که باید قبل از ادامه حل و مستند شوند:**
+1. `BUILD.json.head` برابر `9b589145b2fc0b9c97949d483ad2262bfa413282` است، اما `status/STATUS.json.current_commit` و `workspace_commit` برابر `5f58c4e98e524d53c537f17ee2295592945a6194` هستند؛ commit تسک T019 در `TASKS.csv` نیز با پیشوند `5f58c4e` ثبت شده است.
+2. `BUILD.json.full_root_repacked` مقدار true دارد، اما `status/STATUS.json.transfer.full_root_repacked` مقدار false دارد و فایل پیشرفت 0.19.10 می‌گوید روت/SQL از بستهٔ 0.19.9 آمده‌اند.
+3. `status/STATUS.json.current_gate` برابر G2 است، درحالی‌که T019 در G4 تعریف شده و در حال اجراست.
+4. `BUILD.json`، `STATUS.json` و گزارش پیشرفت را با `TASKS.csv`، Git bundle و evidence واقعی مقایسه کن. با `git bundle list-heads` و استخراج bundle در clone موقت، commit و tree واقعی را تعیین کن. مسیر restore را بر اساس وجود واقعی فایل‌ها در archive انجام بده، نه صرفاً توضیح قدیمی README.
+5. این اختلاف‌ها را شفاف ثبت و با evidence رفع کن؛ هیچ‌کدام را بی‌صدا بازنویسی نکن. وضعیت شروع پذیرفته‌شدهٔ کاربر همچنان 59.1% Core+One و 36.1% کل پروژه است، مگر آزمون و ممیزی تسک‌ها شواهد قابل اتکای دیگری نشان دهد.
+
