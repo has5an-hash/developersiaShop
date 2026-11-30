@@ -1,38 +1,75 @@
-# راهنمای واردکردن بستهٔ کامل One به GitHub
+# راهنمای انتقال کامل DevelopersiaShop One به GitHub
 
-## وضعیت فعلی
+## وضعیت فعلی انتقال
 
-مخزن با README و پرامپت Arena مقداردهی شده، اما در این مرحله هنوز روت کامل WordPress و SQL به GitHub push نشده‌اند. بستهٔ کامل ساخته و آماده شده است:
+مخزن:
+https://github.com/has5an-hash/developersiaShop
 
+شاخهٔ کاری: `work/cloud-core-one`
+
+### فایل‌هایی که واقعاً روی GitHub ثبت شده‌اند
+- `README.md`
+- `handoff/ARENA-PROMPT-fa.md`
+- `handoff/README-IMPORT-fa.md`
+- `database/developersiashop-one.sql` — دیتابیس پاک‌سازی‌شدهٔ One، بازیابی‌شده از بستهٔ 0.19.10
+
+فایل SQL با طول متنی 312,957 کاراکتر در مخزن ثبت شده است.
+
+### فایل‌هایی که هنوز منتقل نشده‌اند
+- کل روت WordPress (پوشهٔ `wordpress/` شامل Core، افزونه‌ها، قالب و رسانه‌ها)
+- `theme/DevelopersiaShop-Theme-0.19.10.zip`
+- `source/DevelopersiaShop-0.19.10.bundle`
+- پوشه‌های کامل `status/` و `tools/` و تمام evidenceها
+- آرشیو کامل `DevelopersiaShop-One-0.19.10-Full-Transfer.zip`
+
+**این مخزن هنوز بستهٔ کامل و مستقلِ قابل اجرا نیست.** اتصال GitHub فعلی امکان ایجاد فایل‌های متنی و Git blob را می‌دهد، اما endpoint بارگذاری باینری/آرشیو یا push دسته‌جمعی پوشهٔ محلی در اختیار این نشست نیست. بنابراین تا انتقال موارد بالا، ادعای تکمیل بارگذاری صحیح نیست.
+
+## بستهٔ محلی کامل
+
+فایل آمادهٔ انتقال:
 `DevelopersiaShop-One-0.19.10-Full-Transfer.zip`
 
-این archive شامل WordPress root پایهٔ 0.19.9، SQL کامل و پاک‌سازی‌شده، قالب و Git bundle نسخهٔ 0.19.10، status و evidence است. دیتابیس در 0.19.10 تغییر نکرده است.
+ساختار مورد انتظار پس از استخراج:
+- `wordpress/` — روت کامل WordPress
+- `database/developersiashop-one.sql` — SQL کامل
+- `theme/DevelopersiaShop-Theme-0.19.10.zip` — بستهٔ نصب قالب
+- `source/DevelopersiaShop-0.19.10.bundle` — Git bundle
+- `status/` — وضعیت، TASKS، فهرست ابزارک‌ها و evidence
+- `tools/` — restore و تست‌ها
+- `BUILD.json`, `SHA256SUMS.txt`
 
-## روش پیشنهادی برای بارگذاری
+## تکمیل انتقال از Windows با Git
 
-روی Windows:
-1. ZIP را در یک پوشه موقت استخراج کن.
-2. Git for Windows نصب باشد.
-3. PowerShell را باز کن:
+1. ZIP را در پوشه‌ای موقت استخراج کن.
+2. مخزن را clone کن و شاخهٔ کاری را checkout کن:
 
 ```powershell
 git clone https://github.com/has5an-hash/developersiaShop.git
+cd developersiaShop
+git checkout work/cloud-core-one
 ```
 
-4. محتویات داخل پوشهٔ `DevelopersiaShop-One-0.19.10-Full-Transfer` را به ریشهٔ مخزن clone شده کپی کن (پوشه‌ها و فایل‌های داخل آن، نه خود پوشهٔ والد).
-5. پیش از commit بررسی کن فایل محرمانه‌ای مانند wp-config.php، .env، رمز واقعی یا کلید API وجود نداشته باشد. در بسته نباید wp-config.php وجود داشته باشد.
-6. فایل‌ها را commit و push کن:
+3. محتویات داخل پوشهٔ استخراج‌شدهٔ `DevelopersiaShop-One-0.19.10-Full-Transfer` را به ریشهٔ مخزن کپی کن. فایل‌های متنی موجود را در صورت پرسش با نسخهٔ داخل بسته جایگزین کن؛ فایل SQL باید با همان نسخهٔ بسته هم‌خوان باشد.
+4. قبل از stage بررسی کن هیچ `wp-config.php`، `.env`، کلید API، رمز واقعی، دادهٔ مشتری یا دیتابیس واقعی وارد نشود. SQL موجود فقط دیتابیس آزمایشی است.
+5. ساختار و فایل‌های بزرگ را بررسی کن:
 
 ```powershell
-cd developersiaShop
-git checkout -b work/cloud-core-one
-git add .
-git status --short
-git commit -m "chore: import full DevelopersiaShop One 0.19.10 runtime and database"
-git push -u origin work/cloud-core-one
+Get-ChildItem -Force
+Get-ChildItem -Recurse -File | Measure-Object
+Get-ChildItem -Recurse -File | Sort-Object Length -Descending | Select-Object -First 20 FullName,Length
 ```
 
-7. بعد از push، بررسی کن GitHub این مسیرها را دارد:
+6. اگر هیچ فایل منفردی از 100MB بیشتر نبود، فایل‌ها را با Git ثبت کن:
+
+```powershell
+git add wordpress database theme source status tools BUILD.json BUILD-incremental-0.19.10.json README-fa.md SHA256SUMS.txt
+git status --short
+git commit -m "chore: import full DevelopersiaShop One 0.19.10 transfer"
+git push origin work/cloud-core-one
+```
+
+7. اگر فایل منفردی از 100MB بیشتر بود، آن فایل را با Git LFS یا Release Asset مدیریت کن؛ محدودیت GitHub را با شکستن دلخواه فایل دور نزن.
+8. پس از push، این مسیرها را در GitHub بررسی کن:
 - `wordpress/wp-settings.php`
 - `wordpress/wp-content/themes/developersiashop/style.css`
 - `database/developersiashop-one.sql`
@@ -42,11 +79,12 @@ git push -u origin work/cloud-core-one
 - `status/STATUS.json`
 - `tools/restore-one.sh`
 
-اگر هر فایل منفرد بیش از محدودیت GitHub (معمولاً 100MB) بود، آن را با Git LFS یا GitHub Release Assets مدیریت کن؛ فایل SQL و ZIP کامل را در repository با روش نامناسب یا شکستن تصادفی فایل وارد نکن.
+## نکات امنیتی و بازیابی
 
-## توجه
-
-- فایل SQL فقط برای محیط محلی و آزمایشی است.
-- از انتشار دیتابیس واقعی کاربران/سفارش‌های واقعی اجتناب کن.
-- پس از بارگذاری، در GitHub Release یک archive کامل نیز attach کن تا Arena به‌سادگی بتواند آن را دریافت کند.
-- تا وقتی مسیرهای بالا روی GitHub قابل مشاهده نیستند، مخزن کامل و قابل اجرا محسوب نمی‌شود.
+- SQL را فقط در دیتابیس تازه و خالی import کن.
+- قبل از اجرای restore، از دیتابیس مقصد backup بگیر.
+- `wp-config.php` را روی محیط مقصد از نمونه بساز و salts و رمزهای جدید تعیین کن.
+- URL قدیمی را با WP-CLI و search-replace امن تغییر بده؛ GUIDها را تغییر نده.
+- هیچ credential واقعی را در Git commit نکن.
+- پس از تکمیل انتقال، تعداد فایل‌ها و SHA-256ها را با `SHA256SUMS.txt` تطبیق بده.
+- تا وقتی مسیرهای مورد انتظار روی GitHub قابل مشاهده و قابل بازیابی نشده‌اند، مخزن را کامل اعلام نکن.
